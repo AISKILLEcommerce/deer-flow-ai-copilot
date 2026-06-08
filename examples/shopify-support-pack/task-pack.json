@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "2026-06-08T12:58:04.810Z",
+  "projectName": "launch-a-support-copilot-for-shopify-stores-that-triages-tic",
+  "slug": "launch-a-support-copilot-for-shopify-stores-that-triages-tic",
+  "sourceTask": "Launch a support copilot for Shopify stores that triages tickets and drafts bilingual replies",
+  "audience": "founder-operator",
+  "domain": "customer-support",
+  "inferredDomain": "customer-support",
+  "domainWasExplicit": true,
+  "objective": "Launch a support copilot for Shopify stores that triages tickets and drafts bilingual replies",
+  "complexity": "low",
+  "summary": "Customer support copilots and ticket workflows",
+  "constraints": [
+    "Keep the first release narrow and testable.",
+    "Expose human approval gates before public release.",
+    "Do not leak customer data in prompts or logs."
+  ],
+  "deliverables": [
+    "triage rules",
+    "reply drafting prompts",
+    "escalation runbook",
+    "qa checklist"
+  ],
+  "acceptanceCriteria": [
+    "Ticket categories are explicit.",
+    "Escalation conditions are human-readable.",
+    "Response quality checks are built into the runbook.",
+    "Each role output can be reviewed without hidden assumptions.",
+    "The final package identifies risks, open questions, and next actions."
+  ],
+  "riskChecks": [
+    "PII handling is undefined.",
+    "Escalation criteria are vague.",
+    "Brand voice instructions are missing."
+  ],
+  "roles": [
+    {
+      "id": "orchestrator",
+      "title": "Orchestrator",
+      "mission": "Own sequencing, scope control, handoffs, and final acceptance checks.",
+      "outputs": [
+        "execution order",
+        "handoff notes",
+        "decision log"
+      ],
+      "toolHints": [
+        "planning",
+        "memory",
+        "artifact review"
+      ],
+      "order": 1,
+      "audience": "founder-operator",
+      "handoffTo": "researcher"
+    },
+    {
+      "id": "researcher",
+      "title": "Researcher",
+      "mission": "Collect the minimum evidence required to support the plan and expose uncertainty.",
+      "outputs": [
+        "source notes",
+        "evidence summary",
+        "open questions"
+      ],
+      "toolHints": [
+        "web research",
+        "source capture",
+        "fact extraction"
+      ],
+      "order": 2,
+      "audience": "founder-operator",
+      "handoffTo": "builder"
+    },
+    {
+      "id": "builder",
+      "title": "Builder",
+      "mission": "Translate the plan into concrete deliverables, implementation notes, or assets.",
+      "outputs": [
+        "draft deliverables",
+        "implementation notes",
+        "handoff package"
+      ],
+      "toolHints": [
+        "artifact creation",
+        "structured writing",
+        "file output"
+      ],
+      "order": 3,
+      "audience": "founder-operator",
+      "handoffTo": "reviewer"
+    },
+    {
+      "id": "reviewer",
+      "title": "Reviewer",
+      "mission": "Challenge gaps, verify acceptance criteria, and enforce release quality.",
+      "outputs": [
+        "review findings",
+        "quality checklist",
+        "release recommendation"
+      ],
+      "toolHints": [
+        "checklist review",
+        "diff review",
+        "risk review"
+      ],
+      "order": 4,
+      "audience": "founder-operator",
+      "handoffTo": "support-strategist"
+    },
+    {
+      "id": "support-strategist",
+      "title": "Support Strategist",
+      "mission": "Define triage categories, escalation rules, and response quality criteria.",
+      "outputs": [
+        "triage matrix",
+        "sla guardrails",
+        "reply style notes"
+      ],
+      "toolHints": [
+        "policy review",
+        "faq mapping",
+        "conversation review"
+      ],
+      "order": 5,
+      "audience": "founder-operator",
+      "handoffTo": "human-owner"
+    }
+  ],
+  "runSequence": [
+    {
+      "roleId": "orchestrator",
+      "stage": 1,
+      "goal": "Own sequencing, scope control, handoffs, and final acceptance checks.",
+      "primaryOutputs": [
+        "execution order",
+        "handoff notes",
+        "decision log"
+      ]
+    },
+    {
+      "roleId": "researcher",
+      "stage": 2,
+      "goal": "Collect the minimum evidence required to support the plan and expose uncertainty.",
+      "primaryOutputs": [
+        "source notes",
+        "evidence summary",
+        "open questions"
+      ]
+    },
+    {
+      "roleId": "builder",
+      "stage": 3,
+      "goal": "Translate the plan into concrete deliverables, implementation notes, or assets.",
+      "primaryOutputs": [
+        "draft deliverables",
+        "implementation notes",
+        "handoff package"
+      ]
+    },
+    {
+      "roleId": "reviewer",
+      "stage": 4,
+      "goal": "Challenge gaps, verify acceptance criteria, and enforce release quality.",
+      "primaryOutputs": [
+        "review findings",
+        "quality checklist",
+        "release recommendation"
+      ]
+    },
+    {
+      "roleId": "support-strategist",
+      "stage": 5,
+      "goal": "Define triage categories, escalation rules, and response quality criteria.",
+      "primaryOutputs": [
+        "triage matrix",
+        "sla guardrails",
+        "reply style notes"
+      ]
+    }
+  ]
+}

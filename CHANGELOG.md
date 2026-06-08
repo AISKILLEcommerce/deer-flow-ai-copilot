@@ -4,6 +4,6 @@
 
 ## 2026-06-08
 
-- Initial scaffold generated for `deer-flow-ai-copilot`.
-- Classification: `independent-tool`.
-- Reason: category and score profile fit a narrow standalone tool
+- Replaced the empty scaffold with a working CLI that generates multi-agent task packs, runbooks, and role prompts.
+- Added supported domain templates and deterministic domain inference.
+- Added Node tests, command reference docs, an upstream inspiration note, and an MIT license.
